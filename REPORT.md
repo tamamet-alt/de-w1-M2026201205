@@ -7,11 +7,11 @@
 | Format | Ölçü (MB) | Yazma (san) | Tam oxunma (san) | Yalnız amount (san) |
 |---|---|---|---|---|
 | CSV | 38,51 | - | - | - |
-| JSON Lines | 83,89 | 2,27 | 3,45 | 3,30 |
-| Parquet snappy | 7,24 | 0,25 | 0,07 | 0,01 |
-| Parquet zstd | 4,47 | 0,26 | 0,05 | 0,01 |
+| JSON Lines | 83,89 | 2,23 | 3,58 | 3,35 
+| Parquet snappy | 7,24 | 0,24 | 0,05 | 0,01 |
+| Parquet zstd | 4,47 | 0,27 | 0,06 | 0,01 |
 
-Mənim datamda ən səmərəli format **Parquet zstd**-dir: CSV-dən 8,6 dəfə, JSON Lines-dan 18,8 dəfə kiçikdir və tam oxunması 0,05 san çəkir. Yalnız `amount` sütunu Parquet-də 0,01 san, JSON Lines-da 3,30 san çəkir, çünki Parquet yalnız lazımi sütunu oxuyur, JSON isə bütün sətri ayrışdırmalıdır.
+Mənim datamda ən səmərəli format **Parquet zstd**-dir: CSV-dən 8,6 dəfə, JSON Lines-dan 18,8 dəfə kiçikdir və tam oxunması 0,06 san çəkir. Yalnız `amount` sütunu Parquet-də 0,01 san, JSON Lines-da 3,35 san çəkir, çünki Parquet yalnız lazımi sütunu oxuyur, JSON isə bütün sətri ayrışdırmalıdır.
 
 JSON Lines CSV-dən böyükdür, çünki sütun adları (`"category"`, `"store"`, `"amount"`, `"sold_at"`) hər sətirdə təkrarlanır: 942 395 sətrin hər birində. Parquet-də isə `category` (6 dəyər) və `store` (4 dəyər) kimi təkrarlanan mətnlər lüğət kimi saxlanır, `amount` binar ədəd kimi yazılır və sütunlar ayrıca sıxılır.
 
