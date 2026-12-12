@@ -1,0 +1,6 @@
+.venv/
+data/
+*.csv
+*.jsonl
+*.parquet
+__pycache__/
